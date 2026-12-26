@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>عروض صالونات نوسا</title>
+<meta name="claude:search" content="أداة بالعربية لحساب عروض صالون تجميل: تكتب أسعار الخدمات، تختار خدمات العرض، وتظهر اقتراحات بالأسعار ونص إعلان جاهز للنسخ.">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf7ee;--card:#fff;--ink:#2a1840;--mute:#756a85;--p:#4b1f7a;--g:#b8914a;--line:#e8dcc3}
+@media(prefers-color-scheme:dark){:root{--bg:#170d26;--card:#231538;--ink:#f6efe1;--mute:#b7aacb;--p:#7a46b8;--g:#d9b56c;--line:#3d2b58}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 Cairo,sans-serif}
+main{max-width:620px;margin:auto;padding:12px}h1{margin:4px 0;font-size:24px;color:var(--g)}h2{font-size:18px;margin:0 0 8px}
+section,.offer{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0}
+small,.mute{color:var(--mute)}input,select,textarea{font:inherit;color:inherit;background:transparent;border:1px solid var(--line);border-radius:10px;padding:6px 8px;min-width:0;width:100%}
+select option{color:#000}
+summary{cursor:pointer;font-weight:800;padding:8px 0;border-bottom:1px solid var(--line)}
+button{font:600 15px Cairo,sans-serif;border:0;border-radius:12px;background:var(--p);color:#fff;padding:10px 14px;cursor:pointer}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.row{display:grid;grid-template-columns:26px 1fr 1fr 1fr 30px;gap:6px;align-items:center;margin:6px 0}
+.row input[type=checkbox]{width:22px;height:22px;accent-color:var(--g)}.row [type=text]{grid-column:2/5}.row [type=number]{grid-row:2}.row [type=number]:nth-of-type(3){grid-column:2}.row [type=number]:nth-of-type(4){grid-column:3}.row [type=number]:nth-of-type(5){grid-column:4}.row button{grid-column:5;grid-row:1;padding:2px;background:none;color:var(--mute)}
+.item{border-bottom:1px solid var(--line);padding:4px 0 8px}.item>small{display:block}.ex{display:grid;grid-template-columns:1fr 80px 30px;gap:6px;margin:4px 0}.ex button{background:none;color:var(--mute);padding:2px}button.mini{padding:2px 10px;font-size:13px}.idea summary{font-weight:600}a{color:var(--g);font-weight:600}.alts{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.more>summary{color:var(--g)}.cat{color:var(--g);margin:22px 0 0}.price{font-size:26px;font-weight:800;color:var(--g)}del{color:var(--mute);margin-inline-start:8px}
+.warn{color:#d9534f;font-weight:600}pre{white-space:pre-wrap;font:inherit;border:1px dashed var(--line);border-radius:10px;padding:10px}
+</style></head><body><main>
+<h1>صالونات نوسا · صانع العروض</h1>
+<div class="mute">قائمة الأسعار الثابتة — فرع الحدائق · فرع الدواجن · فرع حلوان</div>
+
+<p><a href="#ideas" id="toIdeas">💡 أفكار تعلي الزيارة والربح</a></p>
+<section><h2>١. أسعارك (علّم على اللي عايز تعمل عليه عرض)</h2>
+<small>تحت كل خدمة: سعرك، وتكلفتك، وسعر المنافس (اللي العميلة بتدفعه عنده). دوس «+ إضافة» للمشرط أو أي حاجة بتتحسب فوق السعر.</small>
+<div id="list"></div>
+<button class="ghost" id="add">+ خدمة جديدة</button>
+<div><small>التكلفة = الخامات وأجر الفنية (اختياري)، عشان أنبهك لو العرض هيخسّرك. الأسعار بتتحفظ على موبايلك/المتصفح ده بس.</small></div></section>
+
+<section><h2>٢. هدف العرض</h2>
+<select id="goal"><option value="new">أجيب عميلات جديدة</option><option value="slow">أملى الأيام الهادية</option><option value="ticket">أزود قيمة الفاتورة</option><option value="loyal">أرجّع العميلة تاني</option><option value="season">مناسبة (عيد / فرح / موسم)</option></select>
+<p><small>أقل ربح تقبله فوق التكلفة (%)</small><input id="margin" type="number" min="0" value="30" inputmode="numeric"></p>
+<p><small>الفرع</small><select id="branch"><option>كل الفروع</option><option>فرع الحدائق</option><option>فرع الدواجن</option><option>فرع حلوان</option></select></p>
+<p><small>مدة العرض</small><input id="dur" value="لمدة أسبوع"></p>
+<p><small>رقم الحجز</small><input id="phone" value="01026108727" inputmode="tel"></p>
+<button class="ghost" id="clear">امسح التحديد</button> <button id="go">اعرض أفضل العروض</button></section>
+
+<div id="out"></div>
+<section id="ideas"><h2>💡 أفكار تعلي الزيارة والربح</h2><small>راجع تكلفة كل فكرة قبل ما تنشرها.</small><div id="ideaList"></div></section>
+
+<section id="ai" hidden><h2>اقتراح ذكي بالكلام</h2><textarea id="note" rows="2" placeholder="اكتب طلبك: مثلاً عايز عرض للعرايس"></textarea>
+<p><button id="ask">اسأل Claude</button></p><pre id="ans" hidden></pre></section>
+</main>
+<script>
+const KEY='nosa-offers-v2',$=id=>document.getElementById(id);
+const CATS=`الباديكير والمانيكير;باديكير رجل عادي حجر|50,باديكير رجل بالكالس أوف|100,باديكير مغربي للركبة|150,باديكير مغربي للركبة + Wax|200,تركيب ضوافر + مناكير|75,مانيكير إيد عادي|50,مانيكير إيد + ضوافر|120,باديكير + Wax + ضوافر|200
+الوش والحواجب;وش فتلة|50,وش شمع|75,وش ديرما بلاننج|100
+تنضيف البشرة;جلسة باربي|75,جلسة هيدروفيشيال|250,هيدروفيشيال كوري|450,تنضيف عميق + أوكسجينو|450,ديرما بن تجميلية|150,ديرما بن علاجية|350,بايوبن وتنضيف بشرة|850,جلسة كادولي للبشرة|450,تقشير بارد بالأحماض|500
+الصبغات;صبغة لون واحد بدون سحب|350|500~,صبغة لون نبيتي|450|650~,صبغة + سحب لون فواتح|500|800~,صبغة High & Low light|1000|1500~,صبغة روتس|350
+القص والعلاج;قص قصة وأطراف|100,قص قصة كاملة|270,ديرما بن لخلايا الشعر (إنبات)|350,بايو بن لخلايا الشعر (إنبات)|500,جلسة القشرة|150,جلسة ترطيب كاندي وشيا|150,مكواة وسشوار|80|200~,تساقط وإنبات ديرما سكوب|250
+الفرد;فرد كاندي|500|700~,فرد سر أميد|750|1200~,فرد علاج Mix|1000|1500~,فرد نانو ثيرابي|1500|2000~,فرد كفيار|2000|2500~,فرد Chienen|2300|3000~,فرد Roots|300|1000~!
+الميكروبليدينج;أول جلسة (سيشن)|350+,أول جلسة بني فاتح|450+,تصحيح برتقالي وإزالة غمقان|650+,الميكرو شادينج|650+,التوريد|650+,بديل المسكرة|150+,حواجب Lamination|250`;
+let data=CATS.split('\n').flatMap(l=>{const [cat,items]=l.split(';');return items.split(',').map(t=>{const [n,p,m]=t.split('|');return{cat,n,p:parseInt(p),m:m?parseInt(m):0,f:t.includes('+')&&t.endsWith('+'),chk:t.endsWith('!'),c:0,s:false}})});
+try{const d=JSON.parse(localStorage.getItem(KEY));if(d){data=d.data;for(const k of['goal','dur','phone','branch','margin'])if(d[k]!=null)$(k).value=d[k]}}catch(e){}
+const fix=()=>data.forEach(x=>{x.ex=x.ex||(x.f?[{n:'مشرط',p:50}]:[])});fix();
+const addOn=x=>sum(x.ex,'p'),nine=v=>Math.max(9,Math.round(v/10)*10-1);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({data,goal:$('goal').value,dur:$('dur').value,phone:$('phone').value,branch:$('branch').value,margin:$('margin').value}))}catch(e){}};
+function el(t,txt,cls){const e=document.createElement(t);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e}
+const open=new Set(['تنضيف البشرة']);
+function row(x){const r=el('div',null,'row');
+const f=(k,type,label)=>{const e=el('input');e.type=type;e.setAttribute('aria-label',label+' '+x.n);if(type==='number')e.placeholder=label;if(type==='checkbox'){e.checked=x[k];e.onchange=()=>{x[k]=e.checked;save()}}else{e.value=type==='number'&&!x[k]?'':x[k];if(type==='number'){e.min=0;e.inputMode='numeric'}e.oninput=()=>{x[k]=type==='number'?+e.value:e.value;save()}}return e};
+const d=el('button','✕');d.setAttribute('aria-label','حذف');d.onclick=()=>{data.splice(data.indexOf(x),1);draw();save()};
+r.append(f('s','checkbox','اختيار'),f('n','text','اسم'),f('p','number','سعر'),f('c','number','تكلفة'),f('r','number','المنافس'),d);
+const w=el('div',null,'item'),info=el('small'),box=el('div');
+const upd=()=>{info.textContent=[x.m?'يبدأ من '+x.p+' لـ '+x.m:'',x.chk?'⚠️ راجع السعر':'',addOn(x)?'الخدمة '+x.p+' + إضافات '+addOn(x)+' = '+(x.p+addOn(x))+' ج':''].filter(Boolean).join(' · ')};
+const extra=e=>{const l=el('div',null,'ex'),n=el('input'),p=el('input'),del=el('button','✕');n.value=e.n;n.placeholder='الإضافة (مشرط...)';n.setAttribute('aria-label','اسم الإضافة');p.type='number';p.min=0;p.inputMode='numeric';p.value=e.p||'';p.placeholder='سعرها';p.setAttribute('aria-label','سعر الإضافة');
+n.oninput=()=>{e.n=n.value;save()};p.oninput=()=>{e.p=+p.value;upd();save()};del.setAttribute('aria-label','حذف الإضافة');del.onclick=()=>{x.ex.splice(x.ex.indexOf(e),1);l.remove();upd();save()};l.append(n,p,del);return l};
+box.append(...x.ex.map(extra));
+const plus=el('button','+ إضافة','ghost mini');plus.onclick=()=>{const e={n:'',p:0};x.ex.push(e);box.append(extra(e));save()};
+r.querySelector('[type=number]').addEventListener('input',upd);upd();w.append(r,info,box,plus);return w}
+function draw(){$('list').replaceChildren(...[...new Set(data.map(x=>x.cat))].map(cat=>{const g=el('details'),it=data.filter(x=>x.cat===cat);g.open=open.has(cat);g.ontoggle=()=>g.open?open.add(cat):open.delete(cat);g.append(el('summary',cat+' ('+it.length+')'),...it.map(row));return g}))}
+$('clear').onclick=()=>{data.forEach(x=>x.s=false);draw();save();$('out').replaceChildren()};
+$('add').onclick=()=>{open.add('خدمات جديدة');data.push({ex:[],cat:'خدمات جديدة',n:'خدمة جديدة',p:0,c:0,s:false});draw();save()};
+for(const k of['goal','dur','phone','branch','margin'])$(k).addEventListener('input',save);
+const round=v=>Math.round(v/5)*5,sum=(a,k)=>a.reduce((t,x)=>t+(+x[k]||0),0);
+// ما ينفعش بندين يشتركوا في نفس الوسم في باكدج واحد
+function info(x){const n=x.n,c=x.cat,t=[];let fam='other';const has=r=>r.test(n);
+if(/الباديكير/.test(c)){fam='nails';if(has(/باديكير/))t.push('feet');if(has(/مانيكير|تركيب/))t.push('hand');if(has(/ضوافر/))t.push('ext');if(has(/wax/i))t.push('legwax')}
+else if(/الوش/.test(c)){fam='face';t.push('facehair')}
+else if(/البشرة/.test(c)){fam='face';t.push('skin');if(has(/ديرما بن|بايوبن|تقشير|كادولي/))t.push('strong')}
+else if(/الصبغات/.test(c)){fam='hair';t.push('color')}
+else if(/الفرد/.test(c)){fam='hair';t.push('straight')}
+else if(/القص/.test(c)){fam='hair';t.push(has(/قص /)?'cut':has(/سشوار/)?'style':has(/ترطيب/)?'mask':'scalp')}
+else if(/الميكرو/.test(c)){fam='face';t.push(has(/التوريد/)?'lips':has(/مسكرة/)?'lashes':'brows')}
+return{fam,t}}
+const BAD=[['facehair','strong'],['color','straight'],['color','scalp'],['straight','scalp'],['straight','mask'],['straight','style']];
+function fits(a,b){const A=info(a).t,B=info(b).t;return !A.some(t=>B.includes(t))&&!BAD.some(([p,q])=>(A.includes(p)&&B.includes(q))||(A.includes(q)&&B.includes(p)))}
+function combos(sel){const all=[];for(let i=0;i<sel.length;i++)for(let j=i+1;j<sel.length;j++){if(!fits(sel[i],sel[j]))continue;all.push([sel[i],sel[j]]);for(let k=j+1;k<sel.length;k++)if(fits(sel[i],sel[k])&&fits(sel[j],sel[k]))all.push([sel[i],sel[j],sel[k]])}
+const fam=x=>info(x).fam,kind=c=>{const f=new Set(c.map(fam));return f.size===1?2:f.has('hair')?0:1};
+const seen=new Set(),out=[];while(out.length<6){let best=null,score=0;for(const c of all){const fresh=c.filter(x=>!seen.has(x)).length;if(!fresh)continue;const v=kind(c)*10+fresh*3+c.length;if(v>score){score=v;best=c}}if(!best)break;best.forEach(x=>seen.add(x));out.push(best)}
+return out}
+// كل قسم ليه عروضه لوحده
+function offers(sel){const g=$('goal').value,o=[],d={new:.2,slow:.25,ticket:.15,loyal:.15,season:.15}[g];
+const push=(title,items,old,price,cost,why,desc,times=1)=>o.push({title,cat:items[0].cat,items,times,desc:desc||items.map(x=>x.n).join(' + '),old,price:round(price),cost,why});
+for(const cat of new Set(sel.map(x=>x.cat))){const list=sel.filter(x=>x.cat===cat),packs=/الميكرو/.test(cat)?[]:combos(list).slice(0,3);
+packs.forEach(c=>{const P=sum(c,'p');push('باكدج '+cat,c,P,P*(1-d),sum(c,'c'),'بنود من نفس القسم ماشية مع بعض.')});
+if(packs[0]){const c=[...packs[0]].sort((a,b)=>a.p-b.p),gift=c[0],P=sum(c,'p');if(gift.p<=P*.35)push('هدية '+cat,c,P,P-gift.p,sum(c,'c'),'كلمة «هدية» بتشد أكتر من الخصم.',c.slice(1).map(x=>x.n).join(' + ')+' ومعاها '+gift.n+' هدية')}
+list.filter(x=>!packs.some(c=>c.includes(x))).forEach(x=>{push('خصم '+x.n,[x],x.p,x.p*(1-d),x.c,'عرض على البند لوحده.');
+const more=(title,desc,k,why)=>{push(title+': '+x.n,[x],x.p,x.p*(1-k),x.c,why,desc);o[o.length-1].extra=true};
+more('أيام الهدوء',x.n+' (من الأحد للأربعاء)',.25,'بيملى الأيام الفاضية.');
+more('أول زيارة',x.n+' (للعميلة الجديدة)',.2,'بيجيب عميلات جدد.');
+more('شهر ميلادك',x.n+' (طول شهر ميلادك)',.15,'بيرجّع العميلة برسالة شخصية.');
+if(!/البشرة|الوش/.test(cat)){push('إنتي وصاحبتك: '+x.n,[x],x.p*2,x.p*2*(1-d),x.c*2,'بتجيب لك عميلة جديدة.',x.n+' لشخصين، كل واحدة بـ '+nine(x.p*(1-d)+addOn(x))+' ج',2);Object.assign(o[o.length-1],{total:2*nine(x.p*(1-d)+addOn(x)),extra:true})}
+if(/البشرة|الوش/.test(cat)){push('إنتي وصاحبتك: '+x.n,[x],x.p*2,x.p*2*(1-d),x.c*2,'مفيش تكرار لنفس العميلة، وبتجيب لك عميلة جديدة.','جلستين '+x.n+' لشخصين، كل واحدة بـ '+nine(x.p*(1-d)+addOn(x))+' ج',2);o[o.length-1].total=2*nine(x.p*(1-d)+addOn(x));
+push('خصم الزيارة الجاية: '+x.n,[x],x.p*2,x.p+round(x.p*.75),x.c*2,'الجلسة الأولى بسعرها '+(x.p+addOn(x))+' ج، والتانية بـ '+nine(x.p*.75+addOn(x))+' ج في ميعادها اللي تحدده الأخصائية.',x.n+' دلوقتي، والجلسة الجاية بخصم 25% في ميعادها المناسب',2);o[o.length-1].total=x.p+addOn(x)+nine(x.p*.75+addOn(x))}})}
+return o}
+function copy(t,b){navigator.clipboard.writeText(t).then(()=>b.textContent='اتنسخ ✓',()=>b.textContent='حدد النص وانسخه')}
+$('go').onclick=()=>{const out=$('out'),sel=data.filter(x=>x.s&&x.p>0);out.replaceChildren();
+if(!sel.length){out.append(el('section','علّم على خدمة واحدة على الأقل وليها سعر.'));return}
+const clash=[];sel.forEach((a,i)=>sel.slice(i+1).forEach(b=>{if(a.cat===b.cat&&!/الميكرو/.test(a.cat)&&!fits(a,b))clash.push(a.n+' ✕ '+b.n)}));
+const blocked=[],boxes={};let last;offers(sel).forEach(o=>{const fee=o.items.reduce((t,x)=>t+addOn(x),0)*o.times,was=o.old+fee;
+let now=o.total||nine(o.price+fee),why='';
+const comp=!o.total&&!/^هدية/.test(o.title)&&o.items.every(x=>x.r>0)?sum(o.items,'r'):0;
+if(comp){const below=v=>Math.floor(v/10)*10-1;now=Math.min(below(comp),below(was));why='أقل من المنافس ('+comp+' ج) وبأعلى سعر ممكن ليك.'}
+if(comp>was){if(!o.extra)blocked.push(o.title+': سعرك '+was+' ج أرخص من المنافس ('+comp+' ج) أصلاً، مش محتاج خصم.');return}
+const hasCost=o.items.every(x=>x.c>0),floor=hasCost?Math.ceil((o.cost*(1+(+$('margin').value||0)/100)+fee+1)/10)*10-1:0;
+if(floor&&floor>=was){if(!o.extra)blocked.push(o.title+': تكلفتك مش سايبة مساحة لأي خصم.');return}
+if(now<floor){now=floor;why=comp&&floor>=comp?'⚠️ مش هتقدر تبقى أقل من المنافس من غير ما تنزل عن ربحك. ده أقل سعر ينفع.':'ده أقل سعر يحافظ على ربحك.'}
+const off=Math.round((1-now/was)*100),names=[...new Set(o.items.flatMap(x=>x.ex.filter(e=>e.p).map(e=>e.n||'إضافة')))].join(' و'),ex=fee?' شامل '+names:'',pre=o.items.some(x=>x.m)?'يبدأ من ':'';
+if(o.cat!==last){last=o.cat;out.append(el('h2',o.cat,'cat'))}const c=el('div',null,'offer');
+c.append(el('h2',o.title),el('div',o.desc));const p=el('div',null,'price');p.append(el('span',pre+now+' ج'),el('del',was+' ج'));
+c.append(p);if(fee)c.append(el('div','السعر من غير عرض: خدمة '+o.old+' + '+names+' '+fee+' = '+was+' ج'));
+const info=el('div'),pre_t=el('pre'),b=el('button','انسخ نص الإعلان','ghost'),alts=el('div',null,'alts');let t='';
+const prices=o.total||/^هدية/.test(o.title)?[now]:[...new Set([now,...[.1,.2,.3].map(k=>nine(o.old*(1-k)+fee))])].filter(v=>v===now||(v>=floor&&v<was&&(!comp||v<comp))).sort((x,y)=>y-x);
+const show=v=>{p.firstChild.textContent=pre+v+' ج';const off=Math.round((1-v/was)*100);info.replaceChildren(el('div','توفير '+off+'% — '+(v===now?why||o.why:'اقتراح بديل.'),'mute'));
+if(!hasCost)info.append(el('div','⚠️ اكتب التكلفة عشان أضمن إنك مش خسران.','warn'));
+if(o.cost>0){const m=v-fee-o.cost;info.append(el('div',m>0?'ربحك التقريبي: '+m+' ج':'تنبيه: العرض ده هيخسّرك '+(-m)+' ج',m>0.2*v?'':'warn'))}
+t=`✨ ${o.title} من صالونات نوسا ✨\n${o.desc}\n${pre||'بـ '}${v} ج بدل ${was} ج${ex}\n📍 ${$('branch').value}\n⏳ الحجز في العرض متاح ${$('dur').value}\nللحجز: ${$('phone').value}\nنوسا بيتك التاني 💜`;
+pre_t.textContent=t;b.textContent='انسخ نص الإعلان';for(const k of alts.children)k.className=+k.dataset.v===v?'':'ghost'};
+if(prices.length>1){c.append(el('small','اختار السعر اللي يعجبك:'));alts.append(...prices.map(v=>{const k=el('button',v+' ج'+(v===now?' ⭐':''));k.dataset.v=v;k.onclick=()=>show(v);return k}));c.append(alts)}
+b.onclick=()=>copy(t,b);c.append(info,pre_t,b);show(now);if(!o.extra){out.append(c);return}
+const key=o.items[0].cat+o.items[0].n;let box=boxes[key];if(!box){box=boxes[key]=el('details',null,'more');box.append(el('summary','➕ عروض مختلفة على '+o.items[0].n));out.append(box)}box.append(c)});
+if(blocked.length){const n=el('section');n.append(el('h2','دي بلاش تعمل عليها خصم'),...blocked.map(t=>el('div',t,'mute')));out.append(n)}
+if(clash.length){const n=el('details');n.append(el('summary','بنود ماتركبتش مع بعض ('+clash.length+')'),...clash.slice(0,40).map(t=>el('div',t,'mute')));out.append(n)}
+out.scrollIntoView({behavior:'smooth'})};
+function ideas(){const get=n=>{const x=data.find(v=>v.n===n);return x&&x.p>0?x.p+addOn(x):0},out=[];
+const add=(title,why,need,make)=>{const v=need.map(get);if(v.every(Boolean))out.push([title,why,make(...v)])};
+add('ترقية بفرق بسيط','ربح: العميلة اللي جاية للجلسة العادية بتدفع أكتر في نفس الزيارة.',['جلسة هيدروفيشيال','هيدروفيشيال كوري'],(a,b)=>`حاجزة هيدروفيشيال بـ ${a} ج؟ خليها كوري بـ ${nine(b*.9)} ج بدل ${b} ج ✨`);
+add('ساعات الهدوء','زيارة: بتملى الأيام الفاضية من غير ما تقلل سعر الزحمة.',['جلسة هيدروفيشيال'],a=>`من الأحد للأربعاء: هيدروفيشيال بـ ${nine(a*.8)} ج بدل ${a} ج`);
+add('روتس خلال شهر','زيارة: بترجع عميلة الصبغة بدل ما تعملها برة.',['صبغة روتس'],a=>`صبغتي عندنا؟ الروتس خلال ٥ أسابيع بـ ${nine(a*.85)} ج بدل ${a} ج`);
+add('إضافة على الباديكير','ربح: خدمة صغيرة زيادة والعميلة قاعدة أصلاً.',['مانيكير إيد عادي'],a=>`مع أي باديكير: المانيكير بـ ${nine(a*.7)} ج بدل ${a} ج 💅`);
+add('كارت ولاء','زيارة: سبب ترجع ليكي كل مرة.',['باديكير رجل بالكالس أوف'],a=>`اجمعي ٥ زيارات باديكير، والسادسة بـ ${nine(a*.5)} ج بدل ${a} ج 🎁`);
+add('هاتي صاحبتك','زيارة: عميلة جديدة، والخصم مايتدفعش غير لما تيجي.',[],()=>'رشحينا لصاحبتك، ولما تعمل أي خدمة تاخدي ٥٠ ج خصم على زيارتك الجاية 💜');
+add('شهر ميلادك','زيارة: رسالة شخصية بتفكر العميلة بيكي.',[],()=>'كل سنة وإنتي طيبة 🎂 خصم ١٥٪ على جلسة بشرة طول شهر ميلادك');
+$('ideaList').replaceChildren(...out.map(([t,why,text])=>{const d=el('details',null,'idea'),b=el('button','انسخ نص الإعلان','ghost'),full=text+'\nللحجز: '+$('phone').value+'\nصالونات نوسا';b.onclick=()=>copy(full,b);d.append(el('summary',t),el('div',why,'mute'),el('pre',full),b);return d}))}
+$('toIdeas').onclick=e=>{e.preventDefault();ideas();$('ideas').scrollIntoView({behavior:'smooth'})};
+addEventListener('input',ideas);
+draw();ideas();
+(async()=>{const sample=await window.claude?.use('sample');if(!sample)return;$('ai').hidden=false;
+$('ask').onclick=async()=>{const b=$('ask'),a=$('ans');b.disabled=true;a.hidden=false;a.textContent='بفكر...';
+const list=data.filter(x=>x.s).map(x=>`${x.n}: السعر ${x.p} ج، إضافات من غير خصم ${addOn(x)} ج، التكلفة ${x.c} ج`).join('\n');
+try{await sample(`انت خبير تسويق صالونات تجميل حريمي في مصر. اقترح ٣ عروض بالعامية المصرية على الخدمات دي فقط، بأسعار محسوبة من أسعارها ومن غير خسارة، والسعر النهائي ينتهي بـ 9، ومع كل عرض جملة إعلان. ممنوع تخترع خدمات أو سياسات. ماتجمعش بندين بدائل لنفس المكان (زي نوعين ميكروبليدينج أو أول جلسة وإعادة) ولا صبغة مع فرد. نص عادي من غير markdown.\n${list}\nالهدف: ${$('goal').selectedOptions[0].text}\nالمدة: ${$('dur').value}\nطلب إضافي: ${$('note').value}`,{onText:({text})=>a.textContent=text})}
+catch(e){a.textContent=e.code==='rate_limited'?'استنى شوية وجرب تاني.':'الاقتراح الذكي مش متاح دلوقتي، استخدم العروض اللي فوق.'}b.disabled=false}})();
+</script></body></html>
